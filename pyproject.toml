@@ -1,0 +1,88 @@
+[build-system]
+requires = ["setuptools>=65.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "secret-scanner-lite"
+version = "0.1.0"
+description = "Lightweight secret scanner for preventing accidental credential commits in Git workflows"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "Apache-2.0"}
+authors = [{name = "PerryLink", email = "novelnexusai@outlook.com"}]
+keywords = [
+    "security",
+    "secret-scanning",
+    "git-hooks",
+    "credentials",
+    "devsecops",
+    "python-cli",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+]
+
+dependencies = [
+    "typer>=0.9.0",
+    "rich>=13.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "ruff>=0.1.0",
+    "mypy>=1.0.0",
+]
+
+[project.scripts]
+secret-scanner = "secret_scanner.cli:app"
+secret-scanner-lite = "secret_scanner.cli:app"
+
+[project.entry-points."secret_scanner.rules"]
+aws = "secret_scanner.rules.aws:AWSKeysRule"
+github = "secret_scanner.rules.github:GitHubTokenRule"
+stripe = "secret_scanner.rules.stripe:StripeKeysRule"
+database = "secret_scanner.rules.database:DatabaseURLRule"
+private_key = "secret_scanner.rules.private_key:PrivateKeyRule"
+jwt = "secret_scanner.rules.jwt:JWTTokenRule"
+generic = "secret_scanner.rules.generic:GenericAPIKeyRule"
+
+[project.entry-points."secret_scanner.outputs"]
+console = "secret_scanner.outputs.console:ConsoleReporter"
+json = "secret_scanner.outputs.json:JSONReporter"
+html = "secret_scanner.outputs.html:HTMLReporter"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["secret_scanner*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+ignore = []
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --cov=secret_scanner --cov-report=term-missing"

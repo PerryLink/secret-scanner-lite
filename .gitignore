@@ -1,0 +1,71 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+.eggs/
+site/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# IDE / editor settings
+.vscode/
+.idea/
+.claude/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+# Keep tracked examples such as .env.example
+
+# Logs
+*.log
+logs/
+
+# Temporary data / uploads / generated media
+tmp/
+temp/
+uploads/
+media/
+artifacts/
+*.sqlite3
+*.db
+*.csv
+*.tsv
+*.parquet
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Testing / profiling
+.prof
+.cache/
+
+# Packaging / installer leftovers
+pip-wheel-metadata/
+
+# Local hook / tool state
+*.pid
+*.seed
+*.out
+*.err
