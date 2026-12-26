@@ -2,7 +2,7 @@
 
 Catch leaked API keys and secrets before they reach your Git history.
 
-![Python](https://img.shields.io/badge/python-3.9%2B-blue)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/license-Apache%202.0-green)
 [![Build](https://img.shields.io/github/actions/workflow/status/PerryLink/secret-scanner-lite/test.yml?branch=main)](https://github.com/PerryLink/secret-scanner-lite/actions/workflows/test.yml)
 [![Star History Chart](https://api.star-history.com/svg?repos=PerryLink/secret-scanner-lite&type=Date)](https://star-history.com/#PerryLink/secret-scanner-lite&Date)
@@ -87,7 +87,7 @@ Apache License 2.0
 
 在敏感信息进入 Git 历史之前，先把它拦下来。
 
-![Python](https://img.shields.io/badge/python-3.9%2B-blue)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/license-Apache%202.0-green)
 [![Build](https://img.shields.io/github/actions/workflow/status/PerryLink/secret-scanner-lite/test.yml?branch=main)](https://github.com/PerryLink/secret-scanner-lite/actions/workflows/test.yml)
 [![Star History Chart](https://api.star-history.com/svg?repos=PerryLink/secret-scanner-lite&type=Date)](https://star-history.com/#PerryLink/secret-scanner-lite&Date)
