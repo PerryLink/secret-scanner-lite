@@ -22,11 +22,7 @@ class PluginLoader:
 
     def load_rule_plugins(self) -> list[RulePlugin]:
         loaded: list[RulePlugin] = []
-        eps = entry_points()
-        if hasattr(eps, "select"):
-            candidates = eps.select(group="secret_scanner.rules")
-        else:
-            candidates = eps.get("secret_scanner.rules", [])
+        candidates = entry_points().select(group="secret_scanner.rules")
         for ep in candidates:
             plugin_class = ep.load()
             loaded.append(plugin_class())
@@ -44,11 +40,7 @@ class PluginLoader:
 
     def load_output_plugins(self) -> dict[str, ReporterPlugin]:
         loaded: dict[str, ReporterPlugin] = {}
-        eps = entry_points()
-        if hasattr(eps, "select"):
-            candidates = eps.select(group="secret_scanner.outputs")
-        else:
-            candidates = eps.get("secret_scanner.outputs", [])
+        candidates = entry_points().select(group="secret_scanner.outputs")
         for ep in candidates:
             plugin_class = ep.load()
             loaded[ep.name] = plugin_class()
